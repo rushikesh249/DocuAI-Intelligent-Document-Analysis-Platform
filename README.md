@@ -5,6 +5,9 @@
 ![Groq](https://img.shields.io/badge/Groq-FF6B35?style=for-the-badge&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)
+![Hackathon](https://img.shields.io/badge/HCL%20Hackathon-2026-blueviolet?style=flat-square)
 
 # Data Extraction API
 
@@ -46,6 +49,22 @@ GOOGLE_VISION_KEY=your-vision-api-key
 
 ## Description
 DocuAI is an AI-powered document intelligence platform that extracts, analyses, and summarises content from various document formats (PDF, DOCX, image with text). The system leverages Groq LLM (LLaMA 3) to understand document structure and automatically extract key information including named entities, monetary amounts, dates, and sentiment.
+
+---
+
+## 🏗️ System Architecture
+
+### Pipeline Diagram
+📄 → [Extraction] → [Groq AI] → [Validation] → 📊
+
+### Pipeline Stages
+- **Extraction:** Natively parses PDF via PyMuPDF, DOCX via python-docx, and Images via Tesseract OCR to ensure raw text fidelity regardless of input format.
+- **AI Engine:** Leverages the **Groq LPU Inference Engine** running **LLaMA 3.1-8B** to perform semantic understanding, summarization, and named entity recognition at sub-second speeds.
+- **Validation:** Implements strict **Pydantic schema validation** coupled with a custom **Text-Grounding** algorithm to verify that extracted entities exist in the source document, eliminating AI hallucinations.
+- **Output:** Delivers deterministic, high-quality **Structured JSON** built for enterprise integration.
+
+### Request Flow
+**User** → **React Frontend** → **POST /api/document-analyze** → **FastAPI** → **Extraction** → **Groq AI** → **Validation** → **JSON Response** → **UI Display**
 
 ---
 
@@ -135,6 +154,30 @@ curl -X POST https://docuai-intelligent-document-analysis-platform-production.up
   }'
 ```
 
+### ✅ Success Response (200 OK)
+```json
+{
+  "status": "success",
+  "fileName": "sample1.pdf",
+  "summary": "This document is an invoice issued by ABC Pvt Ltd to Ravi Kumar on 10 March 2026 for an amount of ₹10,000.",
+  "entities": {
+    "names": ["Ravi Kumar"],
+    "organizations": ["ABC Pvt Ltd"],
+    "dates": ["10 March 2026"],
+    "amounts": ["₹10,000"]
+  },
+  "sentiment": "Neutral"
+}
+```
+
+### ❌ Error Responses
+| Status Code | Reason |
+|---|---|
+| 401 Unauthorized | Missing or invalid x-api-key |
+| 415 Unsupported Media Type | File format not supported |
+| 422 Unprocessable Entity | Empty or corrupted file |
+| 500 Internal Server Error | AI inference or extraction failure |
+
 ---
 
 ## 🤖 AI Tools Used
@@ -143,17 +186,30 @@ curl -X POST https://docuai-intelligent-document-analysis-platform-production.up
 
 ---
 
-## 📁 Source Code Structure
+## 📁 Project Folder Structure
 ```
-your-repo/ 
-├── README.md                 
-├── src/                      
-│   └── main.py          
+DocuAI/
+├── README.md                   # Project documentation and HCL spec
+├── requirements.txt            # Project dependencies
+├── .env.example                # Environment variable template
+├── src/
+│   └── main.py                 # Mandatory HCL entry point wrapper
 ├── app/
 │   ├── routes/
-│   └── services/
-├── requirements.txt          
-└── .env.example             
+│   │   └── analyze.py          # FastAPI analysis endpoint logic
+│   ├── services/
+│   │   ├── parser.py           # Multi-format text extraction (PDF/DOCX/OCR)
+│   │   ├── ai_service.py       # Groq AI implementation (Llama 3)
+│   │   └── postprocess.py      # Entity grounding and schema normalization
+│   └── config/
+│       └── settings.py         # Global app configuration and env loading
+└── frontend/
+    ├── src/
+    │   ├── components/         # Reusable UI dashboard components
+    │   ├── pages/              # Main view containers
+    │   └── App.jsx             # React entry point and state management
+    ├── package.json            # Vite/Frontend dependencies
+    └── vite.config.js          # Vite build configuration
 ```
 
 ---
