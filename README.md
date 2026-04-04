@@ -16,7 +16,7 @@
 
 **Transform any document into structured intelligence — in under 8 seconds.**
 
-[🚀 Live Demo](#-live-deployment) · [📖 API Docs](#-api-usage) · [🐛 Report Bug](https://github.com/yourusername/docuai/issues)
+[🚀 Live Demo](https://docu-ai-intelligent-document-analys.vercel.app/) · [📖 API Docs](https://docuai-intelligent-document-analysis-platform-production.up.railway.app/docs) · [🐛 Report Bug](https://github.com/rushikesh249/DocuAI-Intelligent-Document-Analysis-Platform/issues)
 
 </div>
 
@@ -26,7 +26,17 @@
 
 DocuAI is an AI-powered document intelligence platform that extracts, analyses, and summarises content from various document formats (PDF, DOCX, image with text). The system leverages Groq LLM (LLaMA 3) to understand document structure and automatically extract key information including named entities, monetary amounts, dates, and sentiment.
 
-**Strategy:** Documents are received as Base64-encoded strings via a REST API, decoded and parsed using format-specific extractors, then processed through an LLM for intelligent analysis — all in a single synchronous request.
+**Strategy:** Documents are received as Base64-encoded strings via a REST API, decoded and parsed using format-specific extractors (PyMuPDF for PDF, python-docx for DOCX, and Tesseract for images), then processed through the LLaMA 3.1-8B model on Groq for intelligent analysis — all in a single synchronous document pipeline.
+
+---
+
+## 🚀 Live Deployment
+
+The platform is deployed and fully operational at the following locations:
+
+*   **Frontend (Static Dashboard):** [https://docu-ai-intelligent-document-analys.vercel.app/](https://docu-ai-intelligent-document-analys.vercel.app/)
+*   **Backend (Inference API):** [https://docuai-intelligent-document-analysis-platform-production.up.railway.app](https://docuai-intelligent-document-analysis-platform-production.up.railway.app)
+*   **API Documentation (Swagger):** [https://docuai-intelligent-document-analysis-platform-production.up.railway.app/docs](https://docuai-intelligent-document-analysis-platform-production.up.railway.app/docs)
 
 ---
 
@@ -170,10 +180,14 @@ npm run dev
 
 ### Authentication
 
-All endpoints require the `x-api-key` header:
+All endpoints require the `x-api-key` header for security.
+
+> [!TIP]
+> **For Hackathon Judges:** Use the following test API key to try the endpoints via cURL or Postman:
+> `Rushikesh123`
 
 ```
-x-api-key: YOUR_SECRET_API_KEY
+x-api-key: Rushikesh123
 ```
 
 Requests without a valid API key are rejected with `401 Unauthorized`.
@@ -185,9 +199,9 @@ Requests without a valid API key are rejected with `401 Unauthorized`.
 **cURL Example:**
 
 ```bash
-curl -X POST http://localhost:8000/api/document-analyze \
+curl -X POST https://docuai-intelligent-document-analysis-platform-production.up.railway.app/api/document-analyze \
   -H "Content-Type: application/json" \
-  -H "x-api-key: sk_track2_987654321" \
+  -H "x-api-key: Rushikesh123" \
   -d '{
     "fileName": "sample1.pdf",
     "fileType": "pdf",
