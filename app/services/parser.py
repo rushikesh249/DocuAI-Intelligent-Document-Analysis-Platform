@@ -46,7 +46,12 @@ import os
 # Specifically for Railway/Linux environments where it might not be in PATH
 _TESSERACT_CMD = shutil.which("tesseract")
 if not _TESSERACT_CMD:
-    for _path in ["/usr/bin/tesseract", "/usr/local/bin/tesseract"]:
+    # Nix store/standard locations
+    for _path in [
+        "/usr/bin/tesseract", 
+        "/usr/local/bin/tesseract", 
+        "/nix/var/nix/profiles/default/bin/tesseract",
+    ]:
         if os.path.exists(_path):
             _TESSERACT_CMD = _path
             break
@@ -56,7 +61,7 @@ if _TESSERACT_CMD:
     pytesseract.pytesseract.tesseract_cmd = _TESSERACT_CMD
     logger.info(f"Tesseract binary confirmed at: {_TESSERACT_CMD}")
 else:
-    logger.error("Tesseract binary NOT FOUND in PATH or common Linux locations.")
+    logger.error("Tesseract binary NOT FOUND in PATH or common Linux/Nix locations.")
 
 # ─── Private helpers ─────────────────────────────────────────────────────────
 
