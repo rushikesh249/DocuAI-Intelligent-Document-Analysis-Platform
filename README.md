@@ -55,9 +55,26 @@ DocuAI is an AI-powered document intelligence platform that extracts, analyses, 
 ## 🏗️ System Architecture
 
 ### Pipeline Diagram
-📄 → [Extraction] → [Groq AI] → [Validation] → 📊
 
-### Pipeline Stages
+```text
++----------------+      +-------------------+      +------------------+
+| Document Input |      | Extraction Layer  |      |  Groq AI Engine  |
+| (PDF/DOCX/IMG) | ===> | (PyMuPDF/Tesseract| ===> | (LLaMA 3.1-8B)   |
++----------------+      +---------+---------+      +--------+---------+
+                                  |                         |
+                                  v                         v
+                        +-------------------+      +------------------+
+                        | Validation Layer  |      |   Final Output   |
+                        | (Pydantic/Ground) | <=== | (Structured JSON)|
+                        +---------+---------+      +--------+---------+
+                                  |                         |
+                                  +-------------------------+
+                                            |
+                                            v
+                              { "summary": "...", 
+                                "entities": [...], 
+                                "sentiment": "..." }
+```
 - **Extraction:** Natively parses PDF via PyMuPDF, DOCX via python-docx, and Images via Tesseract OCR to ensure raw text fidelity regardless of input format.
 - **AI Engine:** Leverages the **Groq LPU Inference Engine** running **LLaMA 3.1-8B** to perform semantic understanding, summarization, and named entity recognition at sub-second speeds.
 - **Validation:** Implements strict **Pydantic schema validation** coupled with a custom **Text-Grounding** algorithm to verify that extracted entities exist in the source document, eliminating AI hallucinations.
