@@ -1,4 +1,20 @@
+<div align="center">
+
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Groq](https://img.shields.io/badge/Groq-FF6B35?style=for-the-badge&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
 # Data Extraction API
+
+### _Intelligent Document Analysis Platform_
+
+**Transform any document into structured intelligence — in under 8 seconds.**
+
+</div>
+
+---
 
 # Setup and usage instructions
 
@@ -25,6 +41,8 @@ API_KEY=your_secret_x_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
 GOOGLE_VISION_KEY=your-vision-api-key
 ```
+
+---
 
 ## Description
 DocuAI is an AI-powered document intelligence platform that extracts, analyses, and summarises content from various document formats (PDF, DOCX, image with text). The system leverages Groq LLM (LLaMA 3) to understand document structure and automatically extract key information including named entities, monetary amounts, dates, and sentiment.
@@ -73,20 +91,20 @@ uvicorn src.main:app --host 0.0.0.0 --port 8000
 ## Approach
 
 ### Data Extraction Strategy
-1. **Summary Extraction:**
-   - We utilize format-specific libraries (PyMuPDF for PDF, python-docx for DOCX) to extract raw text content.
-   - For images, we use a localized Tesseract OCR engine.
-   - The raw text is passed to **LLaMA 3.1-8B** via the Groq LPU engine. We use a deterministic system prompt to generate a 2-3 sentence summary that focuses on the primary purpose and outcomes mentioned in the document.
+- **Summary Extraction:**
+  - We utilize format-specific libraries (PyMuPDF for PDF, python-docx for DOCX) to extract raw text content.
+  - For images, we use a localized Tesseract OCR engine.
+  - The raw text is passed to **LLaMA 3.1-8B** via the Groq LPU engine. We use a deterministic system prompt to generate a 2-3 sentence summary that focuses on the primary purpose and outcomes mentioned in the document.
 
-2. **Entity Extraction:**
-   - We implement **Named Entity Recognition (NER)** using few-shot prompting techniques with LLaMA 3.
-   - The model is instructed to output a strict JSON array for `names`, `organizations`, `dates`, and `amounts`.
-   - **Validation:** We perform a post-processing "Text-Grounding" check where every extracted entity is cross-referenced against the original document text to eliminate hallucinations.
+- **Entity Extraction:**
+  - We implement **Named Entity Recognition (NER)** using few-shot prompting techniques with LLaMA 3.
+  - The model is instructed to output a strict JSON array for `names`, `organizations`, `dates`, and `amounts`.
+  - **Validation:** We perform a post-processing "Text-Grounding" check where every extracted entity is cross-referenced against the original document text to eliminate hallucinations.
 
-3. **Sentiment Analysis:**
-   - Sentiment is analyzed by evaluating the tone, language intensity, and subjective markers in the extracted text.
-   - The model classifies the overall document as either **Positive**, **Neutral**, or **Negative**.
-   - We use a flattened normalization layer in our post-processing service to ensure the response matches the case-sensitive HCL specification.
+- **Sentiment Analysis:**
+  - Sentiment is analyzed by evaluating the tone, language intensity, and subjective markers in the extracted text.
+  - The model classifies the overall document as either **Positive**, **Neutral**, or **Negative**.
+  - We use a flattened normalization layer in our post-processing service to ensure the response matches the case-sensitive HCL specification.
 
 ---
 
@@ -142,3 +160,13 @@ your-repo/
 
 ## 📄 License
 This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+**Built with ❤️ for HCL Hackathon 2026**
+
+_DocuAI — Because reading documents is a machine's job._
+
+</div>
