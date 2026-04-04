@@ -39,6 +39,25 @@ async def extract_text(file_bytes: bytes, content_type: str) -> str:
         return ""
 
 
+import shutil
+import os
+
+# ─── Tesseract Path Discovery ───────────────────────────────────────────────
+# Specifically for Railway/Linux environments where it might not be in PATH
+_TESSERACT_CMD = shutil.which("tesseract")
+if not _TESSERACT_CMD:
+    for _path in ["/usr/bin/tesseract", "/usr/local/bin/tesseract"]:
+        if os.path.exists(_path):
+            _TESSERACT_CMD = _path
+            break
+
+if _TESSERACT_CMD:
+    import pytesseract
+    pytesseract.pytesseract.tesseract_cmd = _TESSERACT_CMD
+    logger.info(f"Tesseract binary confirmed at: {_TESSERACT_CMD}")
+else:
+    logger.error("Tesseract binary NOT FOUND in PATH or common Linux locations.")
+
 # ─── Private helpers ─────────────────────────────────────────────────────────
 
 def _extract_from_pdf(data: bytes) -> str:
@@ -46,12 +65,10 @@ def _extract_from_pdf(data: bytes) -> str:
     text_parts: list[str] = []
     with fitz.open(stream=data, filetype="pdf") as doc:
         for page in doc:
-            # Use "text" parameter explicitly for better text extraction
             page_text = page.get_text("text")
-            print(f"[DEBUG] PDF page extracted: {len(page_text)} chars")
             text_parts.append(page_text)
     full_text = "\n".join(text_parts).strip()
-    print(f"[DEBUG] Total PDF text: {len(full_text)} chars")
+    logger.info("PDF extraction complete: %d chars", len(full_text))
     return full_text
 
 
@@ -60,7 +77,7 @@ def _extract_from_docx(data: bytes) -> str:
     doc = Document(BytesIO(data))
     paragraphs = [para.text for para in doc.paragraphs]
     full_text = "\n".join(paragraphs).strip()
-    print(f"[DEBUG] DOCX text extracted: {len(full_text)} chars")
+    logger.info("DOCX extraction complete: %d chars", len(full_text))
     return full_text
 
 
@@ -70,7 +87,7 @@ def _extract_from_image(data: bytes) -> str:
         import pytesseract
         image = Image.open(BytesIO(data))
         ocr_text = pytesseract.image_to_string(image).strip()
-        print(f"[DEBUG] OCR text extracted: {len(ocr_text)} chars")
+        logger.info("OCR extraction complete: %d chars", len(ocr_text))
         return ocr_text
     except Exception as exc:
         logger.error("Tesseract OCR failed: %s", exc, exc_info=True)
