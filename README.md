@@ -161,7 +161,7 @@ To test the API directly via cURL or Postman, use the following key in the `x-ap
 ## 📡 API Usage Example (cURL)
 
 ```bash
-curl -X POST https://docuai-intelligent-document-analysis-platform-production.up.railway.app/api/document-analyze \
+curl -X POST https://docu-ai-api.up.railway.app/api/document-analyze \
   -H "Content-Type: application/json" \
   -H "x-api-key: Rushikesh123" \
   -d '{
